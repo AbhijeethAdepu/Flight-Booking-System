@@ -5,6 +5,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(__dirname));
 
 // routes
 const searchRoute = require("./routes/search");
@@ -12,6 +13,8 @@ const bookingRoute = require("./routes/booking");
 
 app.use("/search", searchRoute);
 app.use("/booking", bookingRoute);
+
+app.get("/health", (req, res) => res.status(200).json({ status: "ok" }));
 
 app.get("/", (req, res) => {
   res.send("Flight Booking API Running ✈️");

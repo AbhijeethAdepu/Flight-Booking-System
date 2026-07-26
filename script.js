@@ -11,7 +11,7 @@ function searchFlights() {
   document.getElementById("result").innerHTML =
     `<div class="text-center">🔄 Searching best routes...</div>`;
 
-  fetch(`http://localhost:5000/search?from=${from}&to=${to}&mode=${mode}`)
+  fetch(`/search?from=${from}&to=${to}&mode=${mode}`)
     .then(res => res.json())
     .then(data => {
 
@@ -94,7 +94,7 @@ function bookTicket() {
     return;
   }
 
-  fetch("http://localhost:5000/booking", {
+  fetch("/booking", {
     method: "POST",
     headers: {
       "Content-Type": "application/json"
@@ -136,7 +136,7 @@ function showBookingResult(data) {
 
 // 📜 LOAD BOOKINGS
 function loadBookings() {
-  fetch("http://localhost:5000/booking")
+  fetch("/booking")
     .then(res => res.json())
     .then(data => {
 
