@@ -178,3 +178,4 @@ window.onload = function () {
     localStorage.removeItem("lastBooking");
   }
 };
+// this is the change i make - Nayan
